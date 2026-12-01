@@ -1,8 +1,8 @@
-/* Ami Newman SQL 198214 Project, August 15th 2026 */
+/* Ami Newman SQL Project, August 15th 2026 */
 
 Use Chinook
 
--- Question 1
+-- 1. Identify the top 10 artists by total sales revenue between July 2011 and June 2012, excluding video tracks.
 SELECT TOP 10 WITH TIES
 	A.Name AS ArtistName
 	,SUM(IL.UnitPrice * IL.Quantity) AS [Total]
@@ -20,7 +20,8 @@ WHERE I.InvoiceDate BETWEEN '7/1/2011' AND '6/30/2012'
 GROUP BY A.Name
 ORDER BY Total DESC
 
--- Question 2
+-- 2. Analyze sales support agent performance by calendar year and quarter from January 2010 through June 2012. Report highest sales
+-- number of sales, and total revenue.
 SELECT
 	E.FirstName+' '+E.LastName AS [Employee Name]
 	,YEAR(InvoiceDate) AS [Calendar Year]
@@ -47,7 +48,7 @@ GROUP BY
 	,DATEPART(QUARTER,I.InvoiceDate)
 ORDER BY [Employee Name],[Calendar Year],DATEPART(QUARTER,I.InvoiceDate)
 
--- Question 3
+-- 3. Identify duplicate playlists based on playlist name and higher Playlist IDs, including any assoicated Track IDs.
 SELECT
 	P.Name AS [Playlist Name]
 	,P.PlaylistId AS [Playlist ID]
@@ -63,7 +64,8 @@ HAVING COUNT(*)>1
 AND MAX(P2.PlaylistId) = P.PlaylistId
 )
 
--- Question 4
+-- 4. Evaluate artist popularity across customer countries from July 2009 through June 2013. Compare total and unique tracks sold, 
+-- calculate revenue, and distinguish between audio and video tracks. 
 SELECT 
 	Country
 	,A.Name AS [Artist Name]
@@ -96,7 +98,8 @@ ORDER BY
 	,[Track Count] DESC
 	,A.Name
 
--- Question 5
+-- 5. Generate employee birthday reports for 2016. Calculate the weekday of each birthday and adjust weekend celebrations to the
+-- the following Monday. 
 SELECT
 	FirstName +' '+ LastName AS [FullName]
 	,CONVERT(varchar, BirthDate,101) AS [Birth Date]
