@@ -1,4 +1,4 @@
-/* Ami Newman SQL Project, August 15th 2026 */
+/* SQL Project, August 15th 2026 */
 
 Use Chinook
 
